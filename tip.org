@@ -69,3 +69,45 @@ Robocopy.exe "$HOME\proj\nvim-config" `
   So check =$LASTEXITCODE -ge 8=, not =-ne 0=.
 - A trailing backslash on a quoted path (="C:\dir\"=) breaks the argument;
   leave it off.
+
+* Git and neogit essentials
+Neogit runs the same git commands from inside Neovim, so the ideas are git's:
+working tree (your edits), staging area (what the next commit takes), commit.
+A /hunk/ is one block of changed lines in a diff, starting with an =@@= header;
+staging one hunk commits part of a file and leaves the rest.
+
+** Git
+| Task                              | Command                                         |
+|-----------------------------------+-------------------------------------------------|
+| New repo                          | =git init=                                      |
+| What changed                      | =git status=                                    |
+| Diff: unstaged / staged           | =git diff= / =git diff --staged=                |
+| Stage a file                      | =git add <file>=                                |
+| Stage some hunks                  | =git add -p <file>= (=y= =n= =s= split =q= =?=) |
+| Commit                            | =git commit -m "message"=                       |
+| Unstage, keep the edit            | =git restore --staged <file>=                   |
+| Drop the edit for good            | =git restore <file>=                            |
+| Undo last commit, keep changes    | =git reset HEAD~1=                              |
+| History                           | =git log --oneline=                             |
+| History of one file, with diffs   | =git log -p -- <file>=                          |
+| One commit                        | =git show <hash>=                               |
+| Who wrote each line               | =git blame <file>=                              |
+| Sync with the remote              | =git pull= / =git push=                         |
+| Match the remote, drop local      | =git fetch= then =git reset --hard origin/main= |
+| Untracked files: preview / delete | =git clean -n= / =git clean -fd=                |
+| Put changes aside                 | =git stash=, =git stash list=, =git stash drop= |
+
+- =reset --hard= loses uncommitted edits and unpushed commits; =git stash=
+  first to keep them.
+
+** Neogit
+| Task                           | Key                                  |
+|--------------------------------+--------------------------------------|
+| Open the status view           | =:Neogit=, like =git status=        |
+| Show the diff of a file / hunk | =TAB= on it                          |
+| Stage / unstage                | =s= / =u= on a file or hunk          |
+| Stage single lines             | =V= select lines in a hunk, then =s= |
+| Commit what is staged          | =c c=                                |
+| Log                            | =l l=                                |
+| Every key                      | =?=                                  |
+| Close                          | =q=                                  |
