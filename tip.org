@@ -103,7 +103,7 @@ staging one hunk commits part of a file and leaves the rest.
 ** Neogit
 | Task                           | Key                                  |
 |--------------------------------+--------------------------------------|
-| Open the status view           | =:Neogit=, like =git status=        |
+| Open the status view           | =:Neogit=, like =git status=         |
 | Show the diff of a file / hunk | =TAB= on it                          |
 | Stage / unstage                | =s= / =u= on a file or hunk          |
 | Stage single lines             | =V= select lines in a hunk, then =s= |
@@ -111,3 +111,43 @@ staging one hunk commits part of a file and leaves the rest.
 | Log                            | =l l=                                |
 | Every key                      | =?=                                  |
 | Close                          | =q=                                  |
+
+* nvim-orgmode keys
+Defaults with =SPC= as leader. =g?= in an org buffer or the agenda lists
+every key; =:help orgmode= has the manual.
+
+** Org buffer
+| Task                                | Key                                    |
+|-------------------------------------+----------------------------------------|
+| Fold / unfold heading, all headings | =TAB= / =S-TAB=                        |
+| New heading, list item or checkbox  | =SPC <CR>= (same kind as current line) |
+| New heading after the subtree       | =SPC o i h=                            |
+| Promote / demote heading            | =<<= / =>>=, with subtree =<s= / =>s=  |
+| Move subtree up / down              | =SPC o K= / =SPC o J=                  |
+| Cycle TODO state                    | =cit=                                  |
+| Priority: set / up / down           | =SPC o ,= / =ciR= / =cir=              |
+| Tags                                | =SPC o t=                              |
+| Schedule / deadline                 | =SPC o i s= / =SPC o i d=              |
+| Date under cursor: +1 / -1 day      | =S-Up= / =S-Down=                      |
+| Toggle checkbox                     | =C-Space=                              |
+| Checkbox line to TODO heading       | =SPC o *=                              |
+| Follow link                         | =SPC o o= (not =gf=)                   |
+| Store / insert link                 | =SPC o l s= / =SPC o l i=              |
+| Refile / archive subtree            | =SPC o r= / =SPC o $=                  |
+| Capture / agenda                    | =SPC o c= / =SPC o a=                  |
+
+- Checkboxes never show in the agenda: put the =TODO= and date on their
+  heading; =[/]= or =[%]= at its end counts them.
+
+** Agenda
+| Task                                 | Key                       |
+|--------------------------------------+---------------------------|
+| Day / week view                      | =vd= / =vw=               |
+| Next / previous, today, jump to date | =f= / =b=, =.=, =J=       |
+| Open item: other window / here       | =TAB= / =<CR>=            |
+| Preview item                         | =K=                       |
+| Change TODO state                    | =t=                       |
+| Schedule / deadline                  | =SPC o i s= / =SPC o i d= |
+| Priority up / down                   | =+= / =-=                 |
+| Filter                               | =/=, e.g. =+tag=          |
+| Rebuild / quit                       | =r= / =q=                 |
