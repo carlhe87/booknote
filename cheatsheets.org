@@ -2,7 +2,8 @@
 #+filetags: :terminal:nvim:emacs:vscode:
 
 Keys for each layer, outside in: Windows Terminal, the shell, then the editors.
-Every section starts with a Survival table.
+Each of those starts with a Survival table. After them: git and neogit,
+nvim-orgmode, robocopy, and sessions without tmux.
 
 * Windows Terminal
 ** Survival: =Ctrl+Shift+P=  
@@ -429,6 +430,157 @@ replaces it. Double-click it, or start editing, to keep it.
 |-------------------------------+---------------------------------|
 | New window / close window     | =Ctrl+Shift+N= / =Ctrl+Shift+W= |
 | Open recent folder            | =Ctrl+R=                        |
+
+* Git and neogit essentials
+Neogit runs the same git commands from inside Neovim, so the ideas are git's:
+working tree (your edits), staging area (what the next commit takes), commit.
+A /hunk/ is one block of changed lines in a diff, starting with an =@@= header;
+staging one hunk commits part of a file and leaves the rest.
+
+** Git
+| Task                              | Command                                         |
+|-----------------------------------+-------------------------------------------------|
+| New repo                          | =git init=                                      |
+| What changed                      | =git status=                                    |
+| Diff: unstaged / staged           | =git diff= / =git diff --staged=                |
+| Stage a file                      | =git add <file>=                                |
+| Stage some hunks                  | =git add -p <file>= (=y= =n= =s= split =q= =?=) |
+| Commit                            | =git commit -m "message"=                       |
+| Unstage, keep the edit            | =git restore --staged <file>=                   |
+| Drop the edit for good            | =git restore <file>=                            |
+| Undo last commit, keep changes    | =git reset HEAD~1=                              |
+| History                           | =git log --oneline=                             |
+| History of one file, with diffs   | =git log -p -- <file>=                          |
+| One commit                        | =git show <hash>=                               |
+| Who wrote each line               | =git blame <file>=                              |
+| Sync with the remote              | =git pull= / =git push=                         |
+| Match the remote, drop local      | =git fetch= then =git reset --hard origin/main= |
+| Untracked files: preview / delete | =git clean -n= / =git clean -fd=                |
+| Put changes aside                 | =git stash=, =git stash list=, =git stash drop= |
+
+- =reset --hard= loses uncommitted edits and unpushed commits; =git stash=
+  first to keep them.
+
+** Neogit
+| Task                           | Key                                  |
+|--------------------------------+--------------------------------------|
+| Open the status view           | =:Neogit=, like =git status=         |
+| Show the diff of a file / hunk | =TAB= on it                          |
+| Stage / unstage                | =s= / =u= on a file or hunk          |
+| Stage single lines             | =V= select lines in a hunk, then =s= |
+| Commit what is staged          | =c c=                                |
+| Log                            | =l l=                                |
+| Every key                      | =?=                                  |
+| Close                          | =q=                                  |
+
+* nvim-orgmode keys
+Defaults with =SPC= as leader. =g?= in an org buffer or the agenda lists
+every key; =:help orgmode= has the manual.
+
+** Org buffer
+| Task                                | Key                                    |
+|-------------------------------------+----------------------------------------|
+| Fold / unfold heading, all headings | =TAB= / =S-TAB=                        |
+| New heading, list item or checkbox  | =SPC <CR>= (same kind as current line) |
+| New heading after the subtree       | =SPC o i h=                            |
+| Promote / demote heading            | =<<= / =>>=, with subtree =<s= / =>s=  |
+| Move subtree up / down              | =SPC o K= / =SPC o J=                  |
+| Cycle TODO state                    | =cit=                                  |
+| Priority: set / up / down           | =SPC o ,= / =ciR= / =cir=              |
+| Tags                                | =SPC o t=                              |
+| Schedule / deadline                 | =SPC o i s= / =SPC o i d=              |
+| Date under cursor: +1 / -1 day      | =S-Up= / =S-Down=                      |
+| Toggle checkbox                     | =C-Space=                              |
+| Checkbox line to TODO heading       | =SPC o *=                              |
+| Follow link                         | =SPC o o= (not =gf=)                   |
+| Store / insert link                 | =SPC o l s= / =SPC o l i=              |
+| Refile / archive subtree            | =SPC o r= / =SPC o $=                  |
+| Capture / agenda                    | =SPC o c= / =SPC o a=                  |
+
+- Checkboxes never show in the agenda: put the =TODO= and date on their
+  heading; =[/]= or =[%]= at its end counts them.
+
+** Agenda
+| Task                                 | Key                       |
+|--------------------------------------+---------------------------|
+| Day / week view                      | =vd= / =vw=               |
+| Next / previous, today, jump to date | =f= / =b=, =.=, =J=       |
+| Open item: other window / here       | =TAB= / =<CR>=            |
+| Preview item                         | =K=                       |
+| Change TODO state                    | =t=                       |
+| Schedule / deadline                  | =SPC o i s= / =SPC o i d= |
+| Priority up / down                   | =+= / =-=                 |
+| Filter                               | =/=, e.g. =+tag=          |
+| Rebuild / quit                       | =r= / =q=                 |
+
+* Mirror a folder with robocopy
+=robocopy= ships with Windows and copies only files that changed. Example:
+=nvim-config/publish.ps1= copies a config repo into this one:
+
+#+begin_src powershell
+Robocopy.exe "$HOME\proj\nvim-config" `
+    "$HOME\proj\booknote\nvim-config" `
+    /MIR `
+    /XF publish.ps1 CLAUDE.md README.md .gitignore `
+    /XD .git
+#+end_src
+
+| Part         | Meaning                                                    |
+|--------------+------------------------------------------------------------|
+| source, dest | folders, not files; dest is created if missing             |
+| =/MIR=       | mirror: copy subfolders and *delete* dest files not in source |
+| =/XF ...=    | exclude these files (names or wildcards like =*.log=)      |
+| =/XD ...=    | exclude these folders (=.git= keeps dest's own repo intact) |
+| =/L=         | dry run: list what would happen, change nothing            |
+
+- Try a new command with =/L= first: =/MIR= deletes in the destination, and
+  excluded files and folders there are left alone.
+- Exit codes 0-7 mean success (1 = files copied); 8 or higher is an error.
+  So check =$LASTEXITCODE -ge 8=, not =-ne 0=.
+- A trailing backslash on a quoted path (="C:\dir\"=) breaks the argument;
+  leave it off.
+
+* Session management without tmux
+A session survives closing the terminal when a background /server/ owns the
+processes and the window is only a view onto it. Windows Terminal can't do
+this: closing a tab kills what runs in it, and "restore previous session" only
+brings back layout and old text. Emacs and Neovim can, on Windows too.
+
+Common to both:
+- Start the server detached (hidden), not as a child of a terminal tab you
+  will close, or it dies with the tab.
+- Reboot or logout ends it, same as tmux.
+- Not the same as =:mksession= / =desktop-save-mode=: those save which files
+  and windows were open, not running processes.
+
+** TODO Emacs: daemon + emacsclient
+| Step                          | Command                                  |
+|-------------------------------+------------------------------------------|
+| Start the server              | =emacs --daemon= (or =M-x server-start=) |
+| Open a GUI frame              | =emacsclient -c=                         |
+| Open in the terminal          | =emacsclient -t=                         |
+| Detach                        | close the frame (=C-x 5 0=)              |
+| Stop the server               | =M-x kill-emacs=                         |
+
+- Processes in buffers keep running after the frame closes: =M-x shell=,
+  =eshell=, =compile=, =async-shell-command=. Reattach and switch to the
+  buffer.
+- Doom: =SPC q d= restarts the server.
+
+** TODO Neovim: headless server + remote UI
+Needs Neovim 0.9 or later.
+
+#+begin_src powershell
+# start a hidden background server
+Start-Process nvim -ArgumentList '--headless','--listen','\\.\pipe\nvim-main' -WindowStyle Hidden
+
+# attach a UI; close the terminal any time and attach again later
+nvim --remote-ui --server \\.\pipe\nvim-main
+#+end_src
+
+- Jobs in =:terminal= buffers keep running in the server.
+- Stop the server: =:qa= from an attached UI.
+- Newer versions may have a built-in =:detach=; check =:help detach=.
 
 * Related
 - [[file:terminal-workflow.org][Window management: Windows Terminal + Neovim + Claude Code CLI]]
