@@ -83,13 +83,17 @@ every key: =Ctrl+Alt+?= (or =Get-PSReadLineKeyHandler=).
 |-------------------------------------+----------------------------------|
 | Word left / right                   | =Ctrl+Left= / =Ctrl+Right=       |
 | Start / end of line                 | =Home= / =End=                   |
-| Delete word before / after          | =Ctrl+Backspace= / =Ctrl+Delete= |
+| Delete word before / after          | =Ctrl+Backspace= or =Ctrl+W= / =Ctrl+Delete= or =Alt+D= |
 | Delete to start / end of line       | =Ctrl+Home= / =Ctrl+End=         |
 | Undo / redo                         | =Ctrl+Z= / =Ctrl+Y=              |
 | Select                              | =Shift+Arrow=, =Ctrl+Shift+Arrow= by word |
 | Select all / cut                    | =Ctrl+A= / =Ctrl+X=              |
 | New line without running            | =Shift+Enter=                    |
 | Jump to matching bracket            | =Ctrl+]=                         |
+=Ctrl+W= is the old Unix "word erase" key. Here it is the same as
+=Ctrl+Backspace=. In bash and Claude Code it deletes back to the last space
+(a whole path at once), in nvim insert mode back to punctuation, and in
+browsers and most GUI apps it closes the tab.
 
 ** Completion
 //byClaude [2026-11-01 Sun]
