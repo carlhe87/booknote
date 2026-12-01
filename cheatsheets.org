@@ -69,6 +69,9 @@ every key: =Ctrl+Alt+?= (or =Get-PSReadLineKeyHandler=).
 |-----------------------------------------+-------------------------------------|
 | Stop the running command                | =Ctrl+C=                            |
 | Clear the line I'm typing               | =Esc=                               |
+| Delete the word before the cursor       | =Ctrl+W= or =Ctrl+Backspace=        |
+| Undo a mistake on the line              | =Ctrl+Z=                            |
+| Find an old command                     | =Ctrl+R=, then type part of it      |
 | Clear the screen                        | =Ctrl+L= or =cls=                   |
 | List all keys                           | =Ctrl+Alt+?=                        |
 | Help for a command, with examples       | =Get-Help Get-ChildItem -Examples=  |
