@@ -90,6 +90,7 @@ every key: =Ctrl+Alt+?= (or =Get-PSReadLineKeyHandler=).
 | Select all / cut                    | =Ctrl+A= / =Ctrl+X=              |
 | New line without running            | =Shift+Enter=                    |
 | Jump to matching bracket            | =Ctrl+]=                         |
+| Edit the line in nvim (my profile)  | =Ctrl+G=, then =:wq=             |
 =Ctrl+W= is the old Unix "word erase" key. Here it is the same as
 =Ctrl+Backspace=. In bash and Claude Code it deletes back to the last space
 (a whole path at once), in nvim insert mode back to punctuation, and in
