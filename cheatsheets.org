@@ -57,6 +57,18 @@ nvim-orgmode, robocopy, and sessions without tmux.
 | Scroll to top / bottom        | =Ctrl+Shift+Home= / =Ctrl+Shift+End=      |
 | Font size                     | ~Ctrl+=~ / =Ctrl+-= / =Ctrl+0= reset      |
 
+*** Copy output without the mouse
+//Claude [2026-12-07 Mon]
+| In mark mode (=Ctrl+Shift+M=)  | Key                                       |
+|-------------------------------+-------------------------------------------|
+| Move the cursor               | arrows                                    |
+| Extend by char / word         | =Shift+Arrow= / =Ctrl+Shift+Left/Right=   |
+| Extend to line start / end    | =Shift+Home= / =Shift+End=                |
+| Extend by page                | =Shift+PgUp= / =Shift+PgDn=               |
+| Copy / cancel                 | =RET= or =Ctrl+C= / =Esc=                 |
+Often quicker: pipe the output to the clipboard (PowerShell, History).
+Rebind both keys in Settings, Actions: "Toggle mark mode", "Copy text".
+
 * PowerShell
 Windows PowerShell 5.1 with PSReadLine 2.0.0 in its default (Windows) key mode.
 
@@ -118,6 +130,11 @@ History is saved across sessions, so =Ctrl+R= also finds old commands.
 | Commands starting with what I typed | =F8= / =Shift+F8=                |
 | List this session's history         | =h= (=Get-History=)              |
 | Run entry N again                   | =r N= (=Invoke-History=)         |
+
+Copy output to the clipboard without selecting it:
+- =Get-Process | Set-Clipboard= (or =| clip=) copies a command's output
+- =r | Set-Clipboard= runs the last command again and copies its output
+- =... | Out-String | Set-Clipboard= keeps the table layout as shown
 
 ** Moving around
 //byClaude [2026-11-01 Sun]
