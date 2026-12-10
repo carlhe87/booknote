@@ -3,7 +3,7 @@
 
 Keys for each layer, outside in: Windows Terminal, the shell, then the editors.
 Each of those starts with a Survival table. After them: git and neogit,
-nvim-orgmode, robocopy, and sessions without tmux.
+nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 
 * Windows Terminal
 ** Survival: =Ctrl+Shift+P=  
@@ -564,6 +564,24 @@ Robocopy.exe "$HOME\proj\nvim-config" `
   So check =$LASTEXITCODE -ge 8=, not =-ne 0=.
 - A trailing backslash on a quoted path (="C:\dir\"=) breaks the argument;
   leave it off.
+
+* Install a CLI tool with conda, without admin rights
+When a machine has only conda, install the tool from conda-forge into its own
+environment. Example: pandoc.
+
+#+begin_src powershell
+conda create -n pandoc -c conda-forge pandoc
+conda activate pandoc
+where.exe pandoc
+#+end_src
+
+- Own environment: the tool can't break base or other projects, and the
+  reverse.
+- A program that calls the tool by name (e.g. an nvim plugin) must find it
+  on PATH. Either add the folder =where.exe= shows (usually
+  =...\envs\pandoc\Library\bin=) to the user PATH (Settings → "Edit
+  environment variables for your account") and restart the terminal, or run
+  =conda activate pandoc= before starting that program.
 
 * Session management without tmux
 A session survives closing the terminal when a background /server/ owns the
