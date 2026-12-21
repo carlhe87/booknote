@@ -34,10 +34,14 @@ nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 - Profile menu :: =Ctrl+Shift+Space=
 - Tab switcher (most recent) :: =Ctrl+Tab= / =Ctrl+Shift+Tab=
 - Go to tab N :: =Ctrl+Alt+1...9=
+- Go to tab by name :: =Ctrl+Alt+Shift+T=, type part of the name (custom key, see below)
 
 - New window :: =Ctrl+Shift+N=
 - Quake (drop-down) window :: =Win+`=
 - Rename tab :: palette: "Rename tab"
+
+"Go to tab by name" has no key by default: set one in Settings, Actions,
+"Search for tab...".
 
 ** DONE Text, copy and scroll
   CLOSED: [2026-11-01 Sun 23:56]
