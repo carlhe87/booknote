@@ -1,8 +1,8 @@
 #+title: Cheat sheets
 #+filetags: :terminal:nvim:emacs:vscode:
 
-Keys for each layer, outside in: Windows Terminal, the shell, then the editors.
-Each of those starts with a Survival list. After them: git and neogit,
+Keys for each layer, outside in: Windows Terminal, the shell, Claude Code,
+then the editors. Each of those starts with a Survival list. After them: git and neogit,
 nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 
 * Windows Terminal
@@ -134,6 +134,43 @@ Copy output to the clipboard without selecting it:
 - Edit my profile :: =j ps=, or =v $PROFILE=
 
 =cd -= (go back) only exists in PowerShell 7, not 5.1. Use =popd= instead.
+
+* Claude Code CLI
+In-app help: =?=. Rebind keys in =~/.claude/keybindings.json=. Docs:
+"Interactive mode", docs.claude.com/en/docs/claude-code/interactive-mode
+
+** Survival
+- Stop Claude mid-answer :: =Esc=
+- Back to an earlier message :: =Esc Esc=
+- See all keys :: =?= on an empty line
+- Settings / help :: =/config= / =/help=
+- Clear the input :: =Ctrl+C=
+- Exit :: =Ctrl+C= twice, or =Ctrl+D=
+
+** Typing and sending
+- Send :: =Enter=
+- New line :: =\= then =Enter=, or =Shift+Enter= where supported
+- Edit the prompt in nvim :: =Ctrl+G=
+- Paste an image :: =Alt+V=
+- Kill line / to start / paste back :: =Ctrl+K= / =Ctrl+U= / =Ctrl+Y=
+- Vim keys in the input :: =/vim=
+
+** History and modes
+- Previous / next prompt :: =Up= / =Down=
+- Search prompts :: =Ctrl+R=
+- Cycle modes (normal / auto-accept / plan) :: =Shift+Tab=
+- Transcript / task list :: =Ctrl+O= / =Ctrl+T=
+- Send a running command to the background :: =Ctrl+B=
+- Reopen the latest artifact :: =Ctrl+]=
+
+** Sessions
+- Pick an earlier session / the latest one :: =/resume= / =claude --continue=
+- Give the session access to another folder :: =/add-dir=
+
+** Prefixes at the start of the line
+- Command or skill :: =/=
+- Mention a file :: =@=
+- Shell command, output lands in the chat :: =!=
 
 * Neovim windows
 ** Survival
