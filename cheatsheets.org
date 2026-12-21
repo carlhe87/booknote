@@ -7,7 +7,6 @@ nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 
 * Windows Terminal
 ** Survival: =Ctrl+Shift+P=  
-
 - Find any action :: =Ctrl+Shift+P= (command palette)
 - Stop the running program :: =Ctrl+C= (with no text selected)
 - Close this pane / tab :: =Ctrl+Shift+W=
@@ -19,23 +18,23 @@ nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 - Search the output :: =Ctrl+Shift+F=
 - Settings (UI / JSON) :: =Ctrl+,= / =Ctrl+Shift+,=
 
-** DONE Panes
-  CLOSED: [2026-11-01 Sun 23:51]
-- Split automatically :: =Alt+Shift+D= (works on any layout)
-- Split right / down :: =Alt+Shift+Plus= / =Alt+Shift+Minus=
+** Panes
+- Close :: =Ctrl+Shift+W=
 - Move focus :: =Alt+Arrow=
 - Resize :: =Alt+Shift+Arrow=
-- Close :: =Ctrl+Shift+W=
-- Zoom / unzoom :: =Ctrl+Plus= / =Ctrl+Minus=
+- Split automatically :: =Alt+Shift+D= (works on any layout)
+  - Split right / down :: =Alt+Shift+Plus= / =Alt+Shift+Minus=
+- Zoom :: =Ctrl+Plus= / =Ctrl+Minus=
 
-** DONE Tabs and windows
-  CLOSED: [2026-11-01 Sun 23:56]
-- New tab (default profile) :: =Ctrl+Shift+T=
+** Tabs and windows
+- Close :: =Ctrl+Shift+W=
 - Duplicate tab :: =Ctrl+Shift+D=
+- New tab (default profile) :: =Ctrl+Shift+T=
 - New tab with profile N :: =Ctrl+Shift+1...4=
 - Profile menu :: =Ctrl+Shift+Space=
 - Tab switcher (most recent) :: =Ctrl+Tab= / =Ctrl+Shift+Tab=
 - Go to tab N :: =Ctrl+Alt+1...9=
+
 - New window :: =Ctrl+Shift+N=
 - Quake (drop-down) window :: =Win+`=
 - Rename tab :: palette: "Rename tab"
