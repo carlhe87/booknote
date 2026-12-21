@@ -24,7 +24,7 @@ nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 - Resize :: =Alt+Shift+Arrow=
 - Split automatically :: =Alt+Shift+D= (works on any layout)
   - Split right / down :: =Alt+Shift+Plus= / =Alt+Shift+Minus=
-- Zoom :: =Ctrl+Plus= / =Ctrl+Minus=
+- Zoom / unzoom :: palette: "Toggle pane zoom"
 
 ** Tabs and windows
 - Close :: =Ctrl+Shift+W=
