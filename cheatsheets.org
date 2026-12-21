@@ -6,20 +6,20 @@ then the editors. Each of those starts with a Survival list. After them: git and
 nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 
 * Windows Terminal
-** Survival: =Ctrl+Shift+P=  
-- Find any action :: =Ctrl+Shift+P= (command palette)
-- Stop the running program :: =Ctrl+C= (with no text selected)
+** Survival 
+- command palette :: =Ctrl+Shift+P= 
+- Stop running :: =Ctrl+C= (with no text selected)
 - Close this pane / tab :: =Ctrl+Shift+W=
-- Close the whole window :: =Alt+F4=
-- Pane is zoomed, others "gone" :: palette: "Toggle pane zoom" again
 - Text too big / small :: =Ctrl+0= resets font size
 - Lost in full screen :: =F11= or =Alt+Enter= toggles
 - Scrolled away, back to prompt :: =Ctrl+Shift+End=
 - Search the output :: =Ctrl+Shift+F=
 - Settings (UI / JSON) :: =Ctrl+,= / =Ctrl+Shift+,=
+*** customized
+- pane zoom :: palette: "Toggle pane zoom" =CSM-Z=
+- search tab by name :: =CSM+T=
 
 ** Panes
-- Close :: =Ctrl+Shift+W=
 - Move focus :: =Alt+Arrow=
 - Resize :: =Alt+Shift+Arrow=
 - Split automatically :: =Alt+Shift+D= (works on any layout)
@@ -27,24 +27,19 @@ nvim-orgmode, robocopy, conda installs, and sessions without tmux.
 - Zoom / unzoom :: palette: "Toggle pane zoom"
 
 ** Tabs and windows
-- Close :: =Ctrl+Shift+W=
 - Duplicate tab :: =Ctrl+Shift+D=
 - New tab (default profile) :: =Ctrl+Shift+T=
 - New tab with profile N :: =Ctrl+Shift+1...4=
 - Profile menu :: =Ctrl+Shift+Space=
 - Tab switcher (most recent) :: =Ctrl+Tab= / =Ctrl+Shift+Tab=
 - Go to tab N :: =Ctrl+Alt+1...9=
-- Go to tab by name :: =Ctrl+Alt+Shift+T=, type part of the name (custom key, see below)
 
 - New window :: =Ctrl+Shift+N=
 - Quake (drop-down) window :: =Win+`=
 - Rename tab :: palette: "Rename tab"
 
-"Go to tab by name" has no key by default: set one in Settings, Actions,
-"Search for tab...".
 
-** DONE Text, copy and scroll
-  CLOSED: [2026-11-01 Sun 23:56]
+** Text, copy and scroll
 - Copy / paste :: =Ctrl+C= / =Ctrl+V= (copy-on-select is on)
 - Select all :: =Ctrl+Shift+A=
 - Mark mode (keyboard select) :: =Ctrl+Shift+M=, arrows, =Shift+Arrow=, =RET= copies
