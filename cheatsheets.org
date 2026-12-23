@@ -272,9 +272,11 @@ uses orgmode's formatter; if the result looks uneven, try =gw=.
 - Of this paragraph / the selection / the whole file :: ~=ip~ / ~=~ / ~gg=G~
 - Shift right / left by hand :: =>>= / =<<=
 
-~=~ changes only the indent, =gq= only the line breaks. Not in org files: there
-~==~ indents lists to the heading's depth, and on a folded heading it
-re-indents everything in it.
+~=~ changes only the indent, =gq= only the line breaks.
+
+In org files ~==~ lines text and lists up under their heading. On a folded
+heading it does everything inside at once. Don't use it on a line inside a
+Python block: the line loses its indentation.
 
 ** Comments and upper/lower case
 - Comment on / off: line / paragraph / selection :: =gcc= / =gcip= / =gc=
