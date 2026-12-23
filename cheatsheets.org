@@ -251,6 +251,54 @@ One =Esc= still reaches the shell (clears the PowerShell line), so leaving
 takes two. Window keys (=C-w h= etc.) work once you've left terminal mode.
 For claude, a WT pane is better: see [[file:terminal-workflow.org::*Best practice: nvim and claude side by side in WT panes][nvim and claude side by side]].
 
+* Neovim: format, indent and g commands
+//Claude [2026-12-23 Wed]
+=gq=, ~=~, =gc= and =gu= wait for a target: =ip= (this paragraph), =iw= (this
+word), =G= (to the end of the file), or select with =V= first. Doubled (=gqq=,
+~==~, =gcc=) they take the current line. =u= undoes any of them.
+
+** Format text (line breaks)
+- Re-wrap this paragraph :: =gqip=
+- Re-wrap this line / the selection :: =gqq= / =gq=
+- Same, but keep the cursor where it is :: =gwip= / =gww=
+- Set the width for this buffer :: =:setlocal textwidth=80=
+- Join with the next line, one space / as is :: =J= / =gJ=
+
+Without =textwidth= the width is the window's, at most 79. In org files =gq=
+uses orgmode's formatter; if the result looks uneven, try =gw=.
+
+** Indent
+- Fix the indent of this line :: ~==~
+- Of this paragraph / the selection / the whole file :: ~=ip~ / ~=~ / ~gg=G~
+- Shift right / left by hand :: =>>= / =<<=
+
+~=~ changes only the indent, =gq= only the line breaks. Not in org files: there
+~==~ indents lists to the heading's depth, and on a folded heading it
+re-indents everything in it.
+
+** Comments and upper/lower case
+- Comment on / off: line / paragraph / selection :: =gcc= / =gcip= / =gc=
+- Lower / upper / swap case of a word :: =guiw= / =gUiw= / =g~iw=
+
+** Jump and go back
+- First / last line :: =gg= / =G=
+- Down / up by screen line (long wrapped lines) :: =gj= / =gk=
+- End of the previous word :: =ge=
+- Last character of the line, not trailing spaces :: =g_=
+- Where I last changed something, older / newer :: =g;= / =g,=
+- Keep typing where I last left insert mode :: =gi=
+- Select the last selection again :: =gv=
+
+** Open what is under the cursor
+- Open the file in nvim :: =gf= (org links: =SPC o o= / =SPC o O=)
+- Open a web address or file in the default app :: =gx=
+
+** Handy extras
+- Number a list: =1.= on every line, select from the second on :: =g C-a=
+- Paste and put the cursor after it :: =gp= / =gP=
+- Character code under the cursor :: =ga=
+- All =g= commands :: =:help g=, or press =g= and wait (which-key)
+
 * Doom Emacs windows
 ** Survival
 //byClaude [2026-11-01 Sun]
