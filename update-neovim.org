@@ -63,6 +63,24 @@ pushed; the other machines only follow it.
 - Don't run a plain =vim.pack.update()= here: it changes the lockfile and
   blocks the next pull.
 
+** Lockfile shows as modified, but nothing changed
+- Symptom: after a plugin update =git status= lists =nvim-pack-lock.json=;
+  this can block the next pull
+- Cause: nvim writes the file with LF line endings, Git checked it out with
+  CRLF (=core.autocrlf=true=)
+- Fix: if =git diff= shows no changed lines (a CRLF warning is fine), refresh
+  Git's record; there is nothing to commit
+  #+begin_src powershell
+  git -C "$env:LOCALAPPDATA\nvim" diff nvim-pack-lock.json
+  git -C "$env:LOCALAPPDATA\nvim" add nvim-pack-lock.json
+  git -C "$env:LOCALAPPDATA\nvim" status --short   # should print nothing
+  #+end_src
+- If =git diff= does show changed versions, a plain =vim.pack.update()= ran
+  here. Go back to the committed lockfile, then repeat step 2 above
+  #+begin_src powershell
+  git -C "$env:LOCALAPPDATA\nvim" restore nvim-pack-lock.json
+  #+end_src
+
 * 3. Org grammar on Windows
 Needed when an orgmode update requires a newer grammar. The lockfile of
 December 2026 does: 2.0.4 to 2.1.0.
