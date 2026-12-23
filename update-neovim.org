@@ -1,0 +1,84 @@
+#+title: Update Neovim on each Windows machine
+#+filetags: :nvim:
+
+//Claude [2026-12-23 Wed]
+Two separate updates: Neovim itself (step 1), then config and plugins (step 2).
+Do them in this order, so you know which one broke something.
+
+* Checklist per machine
+- [ ] Quit every nvim window
+- [ ] Update Neovim, check =nvim --version=
+- [ ] Pull the config, move plugins to the lockfile
+- [ ] Org grammar: move the old file aside if orgmode asks for a newer one
+- [ ] =:checkhealth=, then try a picker, the org agenda and neogit
+
+* 1. Update Neovim
+** See how it was installed
+#+begin_src powershell
+Get-Command nvim -All | Select-Object Source
+nvim --version
+winget list --id Neovim.Neovim
+#+end_src
+
+** With winget (needs admin rights)
+#+begin_src powershell
+Get-Process nvim -ErrorAction SilentlyContinue   # should print nothing
+winget upgrade --id Neovim.Neovim --exact
+nvim --version
+#+end_src
+
+** Without admin rights: the zip
+- Download =nvim-win64.zip= from https://github.com/neovim/neovim/releases
+- Unpack it to a new folder, e.g. =~\apps\nvim-0.13.0=
+- Put its =bin= folder on the user PATH in place of the old one, restart the
+  terminal
+- Keep the old folder until the new version works
+
+** After a feature release (0.12 to 0.13)
+- =:help news= lists breaking changes
+- =:checkhealth= shows deprecated calls; most come from plugins
+
+** Go back to the old version
+#+begin_src powershell
+winget uninstall --id Neovim.Neovim
+winget install --id Neovim.Neovim --exact --version 0.12.6
+#+end_src
+
+* 2. Update config and plugins
+The lockfile (=nvim-pack-lock.json=) is updated on the development machine and
+pushed; the other machines only follow it.
+
+1. Pull the config: =Update-Config nvim= (from my PowerShell profile), or
+   #+begin_src powershell
+   git -C "$env:LOCALAPPDATA\nvim" pull --ff-only
+   #+end_src
+2. In nvim, move the plugins to the lockfile's versions; check the list,
+   confirm with =:w=
+   #+begin_src vim
+   :lua vim.pack.update(nil, { target = 'lockfile' })
+   #+end_src
+3. Quit nvim. If orgmode needs a newer grammar, do step 3 below; else start
+   nvim again
+
+- Don't run a plain =vim.pack.update()= here: it changes the lockfile and
+  blocks the next pull.
+
+* 3. Org grammar on Windows
+Needed when an orgmode update requires a newer grammar. The lockfile of
+December 2026 does: 2.0.4 to 2.1.0.
+
+- Symptom at startup: "Failed to move generated tree-sitter parser to runtime
+  folder: Access is denied"
+- Cause: nvim has the old =org.so= loaded, and Windows can't replace a loaded
+  file
+
+1. Quit every nvim window
+2. Move the old file aside
+   #+begin_src powershell
+   Move-Item "$env:LOCALAPPDATA\nvim-data\site\pack\core\opt\orgmode\parser\org.so" "$env:TEMP\org-old.so" -Force
+   #+end_src
+3. Start nvim, wait for "Tree-sitter grammar installed!", restart nvim
+
+- Building needs a C compiler on PATH (zig, gcc, clang or cl) and git.
+- No compiler: copy =parser\org.so= and =.org-ts-lock.json= from the =orgmode=
+  folder of a machine that is already updated.
